@@ -1575,3 +1575,346 @@ button {
     padding: 18px;
   }
 }
+/* =========================================
+   LANDING HERO VISUAL
+========================================= */
+
+.hero-visual {
+  position: relative;
+  width: 100%;
+  margin-top: 70px;
+  border-radius: 28px;
+  overflow: hidden;
+
+  border: 1px solid rgba(75, 213, 255, 0.14);
+
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(67, 217, 255, 0.12),
+      transparent 55%
+    ),
+    rgba(255, 255, 255, 0.025);
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.35),
+    0 0 50px rgba(50, 190, 230, 0.06);
+}
+
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    transparent 60%,
+    rgba(7, 11, 20, 0.45)
+  );
+
+  pointer-events: none;
+}
+
+.hero-visual img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  max-height: 520px;
+
+  object-fit: cover;
+}
+
+/* FLOATING CARDS */
+
+.floating-card {
+  position: absolute;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 15px;
+
+  border-radius: 14px;
+
+  background: rgba(8, 14, 24, 0.88);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  backdrop-filter: blur(14px);
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.floating-card > span {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: rgba(67, 217, 255, 0.1);
+
+  font-size: 16px;
+}
+
+.floating-card strong,
+.floating-card small {
+  display: block;
+}
+
+.floating-card strong {
+  color: #f4f8ff;
+  font-size: 12px;
+}
+
+.floating-card small {
+  margin-top: 3px;
+  color: #7e8b9d;
+  font-size: 10px;
+}
+
+.streak-card {
+  left: 22px;
+  bottom: 22px;
+}
+
+.proof-card-float {
+  right: 22px;
+  top: 22px;
+}
+
+.proof-card-float > span {
+  color: #071018;
+  background: #4bdcff;
+  font-weight: 900;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .hero-visual {
+    margin-top: 45px;
+    border-radius: 22px;
+  }
+
+  .hero-visual img {
+    min-height: 280px;
+    max-height: 350px;
+    object-fit: cover;
+  }
+
+  .floating-card {
+    padding: 9px 11px;
+    border-radius: 12px;
+    gap: 8px;
+  }
+
+  .floating-card > span {
+    width: 27px;
+    height: 27px;
+    font-size: 13px;
+  }
+
+  .floating-card strong {
+    font-size: 10px;
+  }
+
+  .floating-card small {
+    font-size: 8px;
+  }
+
+  .streak-card {
+    left: 10px;
+    bottom: 10px;
+  }
+
+  .proof-card-float {
+    right: 10px;
+    top: 10px;
+  }
+}
+/* =========================================
+   HERO IMAGE
+========================================= */
+
+.hero-visual {
+  position: relative;
+  width: 100%;
+  margin-top: 70px;
+
+  border-radius: 28px;
+  overflow: hidden;
+
+  border: 1px solid rgba(75, 213, 255, 0.14);
+
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(67, 217, 255, 0.12),
+      transparent 55%
+    ),
+    rgba(255, 255, 255, 0.025);
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.35),
+    0 0 50px rgba(50, 190, 230, 0.06);
+}
+
+.hero-visual img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  max-height: 520px;
+
+  object-fit: cover;
+}
+
+/* DARK OVERLAY */
+
+.hero-visual::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    transparent 55%,
+    rgba(7, 11, 20, 0.45)
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   FLOATING CARDS
+========================================= */
+
+.floating-card {
+  position: absolute;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 15px;
+
+  border-radius: 14px;
+
+  background: rgba(8, 14, 24, 0.9);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  backdrop-filter: blur(14px);
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.floating-card > span {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: rgba(67, 217, 255, 0.1);
+
+  font-size: 16px;
+}
+
+.floating-card strong,
+.floating-card small {
+  display: block;
+}
+
+.floating-card strong {
+  color: #f4f8ff;
+  font-size: 12px;
+}
+
+.floating-card small {
+  margin-top: 3px;
+  color: #7e8b9d;
+  font-size: 10px;
+}
+
+/* LEFT CARD */
+
+.streak-card {
+  left: 22px;
+  bottom: 22px;
+}
+
+/* RIGHT CARD */
+
+.proof-card-float {
+  right: 22px;
+  top: 22px;
+}
+
+.proof-card-float > span {
+  color: #071018;
+  background: #4bdcff;
+  font-weight: 900;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .hero-visual {
+    margin-top: 45px;
+    border-radius: 22px;
+  }
+
+  .hero-visual img {
+    width: 100%;
+    min-height: 280px;
+    max-height: 350px;
+    object-fit: cover;
+  }
+
+  .floating-card {
+    padding: 9px 11px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .floating-card > span {
+    width: 27px;
+    height: 27px;
+    font-size: 13px;
+  }
+
+  .floating-card strong {
+    font-size: 10px;
+  }
+
+  .floating-card small {
+    font-size: 8px;
+  }
+
+  .streak-card {
+    left: 10px;
+    bottom: 10px;
+  }
+
+  .proof-card-float {
+    right: 10px;
+    top: 10px;
+  }
+}
