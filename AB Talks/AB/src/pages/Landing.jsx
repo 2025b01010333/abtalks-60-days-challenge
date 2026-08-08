@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import computerImage from "../assets/computer.jpeg";
 
 function Landing() {
   return (
@@ -70,7 +71,7 @@ function Landing() {
             <div className="hero-glow"></div>
 
             <div className="hero-image-card">
-              <img src="/computer.jpeg" alt="Student coding" />
+              <img src={computerImage} alt="Student coding" />
 
               <div className="hero-image-overlay">
                 <div>
