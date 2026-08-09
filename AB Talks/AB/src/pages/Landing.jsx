@@ -1,400 +1,382 @@
-import { Link } from "react-router-dom";
-import Navbar from "../components/Navbar";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import "../App.css";
 import computerImage from "../assets/computer.jpeg";
 
 function Landing() {
+  const navigate = useNavigate();
+
+  const [showHint, setShowHint] = useState(false);
+  const [showRoadmap, setShowRoadmap] = useState(false);
+  const [showWalkAway, setShowWalkAway] = useState(false);
+
+  const startDay1 = () => {
+    navigate("/dashboard");
+  };
+
+  const handleHint = () => {
+    setShowHint(true);
+    setShowRoadmap(false);
+  };
+
+  const handleRoadmap = () => {
+    setShowRoadmap(!showRoadmap);
+    setShowHint(false);
+  };
+
+  const handleHowItWorks = () => {
+    setShowWalkAway(!showWalkAway);
+  };
+
   return (
     <div className="landing-page">
-      <Navbar />
+      {/* ================= NAVBAR ================= */}
+      <header className="landing-navbar">
+        <div className="nav-logo">
+          <div className="logo-icon">&lt;/&gt;</div>
+          <span>ABTalks</span>
+        </div>
+
+        <nav className="nav-links">
+          <a href="#mentor">AI Mentor</a>
+          <a href="#students">Students</a>
+          <a href="#why-abtalks">Why ABTalks</a>
+        </nav>
+
+        <button className="nav-start-btn" onClick={startDay1}>
+          Start Day 1
+        </button>
+      </header>
 
       {/* ================= HERO ================= */}
-      <section className="hero">
-        <div className="hero-content">
-          <div className="hero-badge">
-            ✦ <span>60 DAY CODING CHALLENGE</span>
-          </div>
-
-          <h1>
-            60 days.
-            <br />
-            Build every day.
-            <br />
-            <span>Make your progress visible.</span>
-          </h1>
-
-          <p>
-            Pick a track, take on a daily coding challenge, and build a public
-            learning streak with proof of the work you do.
-          </p>
-
-          <div className="hero-buttons">
-            <Link to="/dashboard" className="primary-btn">
-              Start the challenge
-              <span>→</span>
-            </Link>
-
-            <Link to="/day/12" className="secondary-btn">
-              Preview a challenge day
-            </Link>
-          </div>
-
-          <div className="hero-note">
-            <span>✓</span>
-            No pressure. Just show up and build.
-          </div>
-        </div>
-
-        {/* HERO IMAGE */}
-        <div className="hero-visual">
-          <div className="glow glow-one"></div>
-          <div className="glow glow-two"></div>
-
-          <div className="image-card">
-            <img src={computerImage} alt="Developer coding at a computer" />
-
-            <div className="image-overlay"></div>
-
-            {/* Floating streak card */}
-            <div className="floating-card streak-card">
-              <div className="floating-icon fire">🔥</div>
-
-              <div>
-                <strong>11 day streak</strong>
-                <span>Keep showing up</span>
-              </div>
+      <main>
+        <section className="hero-section">
+          <div className="hero-content">
+            <div className="hero-badge">
+              <span>✦</span>
+              Built for consistent learners
             </div>
 
-            {/* Floating GitHub card */}
-            <div className="floating-card github-card">
-              <div className="floating-icon check">✓</div>
+            <h1>
+              Learn to code.
+              <br />
+              <span>Build every day.</span>
+            </h1>
 
-              <div>
-                <strong>GitHub connected</strong>
-                <span>Proof of work</span>
-              </div>
+            <p className="hero-description">
+              ABTalks turns coding into a daily habit with focused challenges,
+              an AI mentor, and progress you can actually see.
+            </p>
+
+            <div className="hero-buttons">
+              <button className="primary-btn" onClick={startDay1}>
+                🚀 Start Day 1<span>→</span>
+              </button>
+
+              <button className="secondary-btn" onClick={handleHowItWorks}>
+                How it works
+              </button>
             </div>
 
-            {/* Floating LinkedIn card */}
-            <div className="floating-card linkedin-card">
-              <div className="floating-icon share">↗</div>
+            <div className="hero-note">
+              Free for the first cohort · 18,000+ students building
+            </div>
+          </div>
 
-              <div>
-                <strong>Progress shared</strong>
-                <span>Build in public</span>
+          <div className="hero-visual">
+            <div className="image-glow"></div>
+
+            <div className="hero-image-card">
+              <img src={computerImage} alt="Student coding with AI mentor" />
+
+              <div className="mentor-online-pill">
+                <span className="robot-small">🤖</span>
+                AI mentor online
+                <span className="online-dot"></span>
+              </div>
+
+              <div className="streak-pill">
+                🔥 <strong>11-day streak</strong>
+                <small>Keep showing up</small>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ================= MOMENTUM ================= */}
-      <section className="momentum">
-        <div className="section-label">MOMENTUM YOU CAN MEASURE</div>
+        {/* ================= WHAT YOU WALK AWAY WITH ================= */}
+        {showWalkAway && (
+          <section className="walk-away-section">
+            <div className="section-eyebrow">HOW IT WORKS</div>
 
-        <div className="momentum-grid">
-          <div className="momentum-item">
-            <strong>18,200+</strong>
-            <span>Students Joined</span>
-          </div>
+            <h2>What you walk away with</h2>
 
-          <div className="momentum-item">
-            <strong>2.3M+</strong>
-            <span>Lines of Code Written</span>
-          </div>
+            <p className="section-intro">
+              ABTalks is designed to help you stop overthinking and start
+              building consistently.
+            </p>
 
-          <div className="momentum-item">
-            <strong>94%</strong>
-            <span>Completed 30+ Days</span>
-          </div>
+            <div className="walk-away-grid">
+              <div className="walk-card">
+                <div className="walk-icon">🎯</div>
+                <h3>Daily direction</h3>
+                <p>
+                  One focused coding challenge at a time, so you always know
+                  what to work on next.
+                </p>
+              </div>
 
-          <div className="momentum-item">
-            <strong>4.9★</strong>
-            <span>Student Rating</span>
-          </div>
-        </div>
-      </section>
+              <div className="walk-card">
+                <div className="walk-icon">🤖</div>
+                <h3>AI guidance</h3>
+                <p>
+                  Get hints when you're stuck without simply being handed the
+                  answer.
+                </p>
+              </div>
 
-      {/* ================= WHY ABTALKS ================= */}
-      <section className="why-section">
-        <div className="section-heading">
-          <div className="eyebrow">WHY ABTALKS</div>
+              <div className="walk-card">
+                <div className="walk-icon">🔥</div>
+                <h3>Real consistency</h3>
+                <p>
+                  Build a habit through streaks, XP and small wins that add up
+                  every day.
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
 
-          <h2>
-            Everything you need
-            <br />
-            <span>to stay consistent.</span>
-          </h2>
+        {/* ================= AI MENTOR ================= */}
+        <section className="mentor-section" id="mentor">
+          <div className="section-eyebrow">AI MENTOR</div>
 
-          <p>
-            Four systems working together so you never lose momentum and every
-            day of learning turns into visible progress.
+          <h2>Meet Your AI Mentor</h2>
+
+          <p className="section-intro">
+            Stuck on a challenge? Get guidance without getting the answer.
           </p>
-        </div>
 
-        <div className="feature-grid">
-          {/* AI */}
-          <div className="feature-card">
-            <div className="feature-icon">🤖</div>
+          <div className="mentor-card">
+            <div className="mentor-header">
+              <div className="mentor-avatar">🤖</div>
 
-            <h3>AI Learning Companion</h3>
+              <div className="mentor-info">
+                <h3>ABTalks Mentor</h3>
 
-            <p>
-              Get a hint when you're stuck—without being given the answer. Learn
-              how to solve problems instead of simply copying solutions.
-            </p>
+                <div className="mentor-status">
+                  <span></span>
+                  Online now
+                </div>
+              </div>
 
-            <div className="feature-tag">LEARN • DON'T COPY</div>
+              <div className="mentor-menu">•••</div>
+            </div>
+
+            <div className="mentor-message">
+              Today's challenge should take about 45 minutes. If you get stuck,
+              I'll guide you with a hint without giving away the solution.
+            </div>
+
+            <div className="mentor-actions">
+              <button className="mentor-hint-btn" onClick={handleHint}>
+                💡 Get a Hint
+              </button>
+
+              <button className="mentor-roadmap-btn" onClick={handleRoadmap}>
+                View Roadmap
+              </button>
+            </div>
+
+            {/* HINT */}
+            {showHint && (
+              <div className="mentor-response hint-response">
+                <div className="response-title">💡 Here's a hint</div>
+
+                <p>
+                  Start by breaking the problem into smaller parts. Think about
+                  what the input is giving you and what your expected output
+                  should look like.
+                </p>
+
+                <span className="response-note">
+                  Try thinking before looking for the solution.
+                </span>
+              </div>
+            )}
+
+            {/* ROADMAP */}
+            {showRoadmap && (
+              <div className="mentor-response roadmap-response">
+                <div className="response-title">🗺️ Your 60-Day Roadmap</div>
+
+                <div className="roadmap-list">
+                  <div className="roadmap-item">
+                    <span>01</span>
+                    <div>
+                      <strong>Build the habit</strong>
+                      <small>Days 1–10 · Show up every day</small>
+                    </div>
+                  </div>
+
+                  <div className="roadmap-item">
+                    <span>02</span>
+                    <div>
+                      <strong>Strengthen your skills</strong>
+                      <small>Days 11–30 · Solve real challenges</small>
+                    </div>
+                  </div>
+
+                  <div className="roadmap-item">
+                    <span>03</span>
+                    <div>
+                      <strong>Build projects</strong>
+                      <small>Days 31–45 · Turn knowledge into projects</small>
+                    </div>
+                  </div>
+
+                  <div className="roadmap-item">
+                    <span>04</span>
+                    <div>
+                      <strong>Become consistent</strong>
+                      <small>Days 46–60 · Build your portfolio</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
+        </section>
 
-          {/* DAILY CODING */}
-          <div className="feature-card">
-            <div className="feature-icon">🔥</div>
-
-            <h3>Daily Coding</h3>
-
-            <p>
-              Build something meaningful every day for 60 days. Small,
-              consistent actions turn into real skills.
-            </p>
-
-            <div className="feature-tag">60 DAYS • ONE JOURNEY</div>
-          </div>
-
-          {/* GITHUB */}
-          <div className="feature-card">
-            <div className="feature-icon">💻</div>
-
-            <h3>GitHub Portfolio</h3>
-
-            <p>
-              Turn your daily work into visible proof of consistency through
-              repositories, commits and completed challenges.
-            </p>
-
-            <div className="feature-tag">BUILD • COMMIT • PROVE</div>
-          </div>
-
-          {/* LINKEDIN */}
-          <div className="feature-card">
-            <div className="feature-icon">💼</div>
-
-            <h3>LinkedIn Visibility</h3>
-
-            <p>
-              Share your progress and make your learning journey visible to
-              recruiters, peers and the developer community.
-            </p>
-
-            <div className="feature-tag">BUILD IN PUBLIC</div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= HOW IT WORKS ================= */}
-      <section className="how-section">
-        <div className="section-heading center">
-          <div className="eyebrow">HOW IT WORKS</div>
-
-          <h2>
-            One day at a time.
-            <br />
-            <span>One stronger developer.</span>
-          </h2>
-
-          <p>
-            ABTalks turns a 60-day goal into simple daily actions that you can
-            actually complete.
-          </p>
-        </div>
-
-        <div className="steps">
-          <div className="step">
-            <div className="step-number">01</div>
-
-            <div className="step-icon">🎯</div>
-
-            <h3>Choose your track</h3>
-
-            <p>Select a learning path that matches what you want to build.</p>
-          </div>
-
-          <div className="step-line"></div>
-
-          <div className="step">
-            <div className="step-number">02</div>
-
-            <div className="step-icon">⚡</div>
-
-            <h3>Take today's challenge</h3>
-
-            <p>Complete one practical coding task designed for your level.</p>
-          </div>
-
-          <div className="step-line"></div>
-
-          <div className="step">
-            <div className="step-number">03</div>
-
-            <div className="step-icon">🚀</div>
-
-            <h3>Build & submit</h3>
-
-            <p>Push your work to GitHub and share your progress.</p>
-          </div>
-
-          <div className="step-line"></div>
-
-          <div className="step">
-            <div className="step-number">04</div>
-
-            <div className="step-icon">🔥</div>
-
-            <h3>Keep your streak</h3>
-
-            <p>Come back tomorrow and keep your 60-day journey moving.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= ROADMAP ================= */}
-      <section className="roadmap-section">
-        <div className="section-heading center">
-          <div className="eyebrow">YOUR 60-DAY ROADMAP</div>
-
-          <h2>
-            Progress that
-            <br />
-            <span>you can see.</span>
-          </h2>
-        </div>
-
-        <div className="roadmap">
-          <div className="roadmap-card active">
-            <span>DAYS 01 — 15</span>
-
-            <h3>Start</h3>
-
-            <p>Build the habit and learn the fundamentals.</p>
-
-            <div className="roadmap-status">COMPLETED</div>
-          </div>
-
-          <div className="roadmap-card active">
-            <span>DAYS 16 — 30</span>
-
-            <h3>Build</h3>
-
-            <p>Take on bigger challenges and strengthen your skills.</p>
-
-            <div className="roadmap-status current">CURRENT PHASE</div>
-          </div>
-
-          <div className="roadmap-card">
-            <span>DAYS 31 — 45</span>
-
-            <h3>Ship</h3>
-
-            <p>Turn your skills into meaningful projects.</p>
-
-            <div className="roadmap-status">UPCOMING</div>
-          </div>
-
-          <div className="roadmap-card">
-            <span>DAYS 46 — 60</span>
-
-            <h3>Show</h3>
-
-            <p>Build your portfolio and make your progress visible.</p>
-
-            <div className="roadmap-status">UPCOMING</div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= AI LEARNING COMPANION ================= */}
-      <section className="ai-section">
-        <div className="ai-card">
-          <div className="ai-content">
-            <div className="eyebrow">LEARN WITHOUT COPYING</div>
+        {/* ================= LATE NIGHT LEARNERS ================= */}
+        <section className="student-life-section" id="why-abtalks">
+          <div className="life-content">
+            <div className="section-eyebrow">
+              🌙 BUILT FOR REAL STUDENT LIFE
+            </div>
 
             <h2>
-              Meet your
+              Built for
               <br />
-              <span>AI Learning Companion.</span>
+              <span>Late-Night Learners</span>
             </h2>
 
             <p>
-              Stuck on today's challenge? Get a small hint or a direction to
-              think about—without simply receiving the final answer.
+              College finished. It's 11 PM. You have 45 minutes. ABTalks keeps
+              the experience focused, calm and distraction-free so you can still
+              make progress.
             </p>
-
-            <div className="ai-points">
-              <div>✓ Hints when you're stuck</div>
-              <div>✓ Explanations that build understanding</div>
-              <div>✓ No copy-paste solutions</div>
-            </div>
           </div>
 
-          <div className="ai-demo">
-            <div className="chat-window">
-              <div className="chat-header">
-                <div className="ai-dot"></div>
-                AI Learning Companion
-              </div>
+          <div className="life-stats">
+            <div className="life-stat-card">
+              <strong>45 min</strong>
+              <span>Today's Focus</span>
+            </div>
 
-              <div className="chat-message user">
-                I'm stuck on today's challenge. Where should I start?
-              </div>
+            <div className="life-stat-card">
+              <strong>+80 XP</strong>
+              <span>Today's Reward</span>
+            </div>
 
-              <div className="chat-message ai">
-                Think about the problem in smaller pieces first. What input do
-                you have, and what should the output look like?
-              </div>
-
-              <div className="chat-message user">
-                So I should first figure out the data structure?
-              </div>
-
-              <div className="chat-message ai">
-                Exactly. Start by identifying what information you need to store
-                and how you'll access it.
-              </div>
+            <div className="life-stat-card">
+              <strong>🔥 +1</strong>
+              <span>Streak</span>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ================= FINAL CTA ================= */}
-      <section className="final-cta">
-        <div className="cta-glow"></div>
+        {/* ================= STUDENT REVIEWS ================= */}
+        <section className="students-section" id="students">
+          <div className="section-eyebrow">STUDENT STORIES</div>
 
-        <div className="eyebrow">YOUR JOURNEY STARTS HERE</div>
+          <h2>Built by students like you</h2>
 
-        <h2>
-          Day 1 starts when
-          <br />
-          <span>you decide to build.</span>
-        </h2>
+          <p className="section-intro">
+            Small daily actions. Real progress. These are illustrative examples
+            of the students ABTalks is built for.
+          </p>
 
-        <p>
-          Don't wait for the perfect project. Start with today's challenge and
-          build from there.
-        </p>
+          <div className="reviews-grid">
+            <div className="review-card">
+              <div className="review-top">
+                <div className="student-avatar">AS</div>
 
-        <Link to="/dashboard" className="primary-btn">
-          Start building
-          <span>→</span>
-        </Link>
-      </section>
+                <div>
+                  <h3>Aarav Sharma</h3>
+                  <span>IT Delhi • Final Year CSE</span>
+                </div>
+              </div>
+
+              <p>
+                "The daily challenges helped me stop overthinking and actually
+                start building."
+              </p>
+
+              <div className="stars">★★★★★</div>
+            </div>
+
+            <div className="review-card">
+              <div className="review-top">
+                <div className="student-avatar">RK</div>
+
+                <div>
+                  <h3>Riya Kapoor</h3>
+                  <span>NSUT • 3rd Year CSE</span>
+                </div>
+              </div>
+
+              <p>
+                "Having a small challenge every day made coding feel much easier
+                to stay consistent with."
+              </p>
+
+              <div className="stars">★★★★★</div>
+            </div>
+
+            <div className="review-card">
+              <div className="review-top">
+                <div className="student-avatar">VM</div>
+
+                <div>
+                  <h3>Vedant Mehta</h3>
+                  <span>B.Tech CSE • 2nd Year</span>
+                </div>
+              </div>
+
+              <p>
+                "The mentor gives just enough guidance to help me solve things
+                myself instead of copying solutions."
+              </p>
+
+              <div className="stars">★★★★★</div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= FINAL CTA ================= */}
+        <section className="final-cta">
+          <div className="cta-icon">🔥</div>
+
+          <h2>Ready to start building?</h2>
+
+          <p>One challenge. One day. One step forward.</p>
+
+          <button className="primary-btn" onClick={startDay1}>
+            Start Day 1<span>→</span>
+          </button>
+        </section>
+      </main>
 
       {/* ================= FOOTER ================= */}
-      <footer className="footer">
+      <footer className="landing-footer">
         <div className="footer-logo">
-          <div className="logo-mark">AB</div>
-          ABTalks
+          <div className="logo-icon">&lt;/&gt;</div>
+          <strong>ABTalks</strong>
         </div>
 
-        <div className="copyright">© 2026 ABTalks. Build every day.</div>
+        <p>Learn. Build. Repeat.</p>
+
+        <span>© 2026 ABTalks</span>
       </footer>
     </div>
   );

@@ -1,187 +1,464 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import Navbar from "../components/Navbar";
 
 function Dashboard() {
-  return (
-    <div className="page">
-      <Navbar />
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [showProfile, setShowProfile] = useState(false);
+  const [showSignIn, setShowSignIn] = useState(false);
 
-      <main className="dashboard-page">
-        {/* HEADER */}
-        <section className="dashboard-header">
+  return (
+    <div className="ab-dashboard">
+      {/* ================= NAVBAR ================= */}
+      <header className="dash-navbar">
+        <Link to="/" className="dash-logo">
+          <div className="dash-logo-box">AB</div>
+          <span>
+            AB<span>Talks</span>
+          </span>
+        </Link>
+
+        <nav className="dash-nav-links">
+          <Link className="active" to="/dashboard">
+            Dashboard
+          </Link>
+
+          <Link to="/day/12">Challenges</Link>
+
+          <a href="#progress">Progress</a>
+        </nav>
+
+        <div className="dash-nav-right">
+          {/* ================= NOTIFICATION ================= */}
+          <div className="notification-wrapper">
+            <button
+              className="dash-notification"
+              onClick={() => {
+                setShowNotifications(!showNotifications);
+                setShowProfile(false);
+              }}
+              aria-label="Notifications"
+            >
+              ♢<i></i>
+            </button>
+
+            {showNotifications && (
+              <div className="notification-dropdown">
+                <div className="dropdown-header">
+                  <strong>Notifications</strong>
+
+                  <button onClick={() => setShowNotifications(false)}>×</button>
+                </div>
+
+                <div className="notification-item">
+                  <div className="notification-icon">🔥</div>
+
+                  <div>
+                    <strong>Your next challenge is waiting!</strong>
+
+                    <p>
+                      Day 12 is ready. Keep your streak going with today's
+                      challenge.
+                    </p>
+
+                    <span>Just now</span>
+                  </div>
+                </div>
+
+                <Link
+                  to="/day/12"
+                  className="notification-action"
+                  onClick={() => setShowNotifications(false)}
+                >
+                  View today's challenge →
+                </Link>
+              </div>
+            )}
+          </div>
+
+          {/* ================= PROFILE ================= */}
+          <div className="profile-wrapper">
+            <button
+              className="dash-profile"
+              onClick={() => {
+                setShowProfile(!showProfile);
+                setShowNotifications(false);
+              }}
+            >
+              <div className="dash-avatar">AS</div>
+
+              <div className="dash-profile-text">
+                <strong>Aarav Sharma</strong>
+                <span>Student</span>
+              </div>
+
+              <span className="dash-chevron">{showProfile ? "⌃" : "⌄"}</span>
+            </button>
+
+            {/* PROFILE DROPDOWN */}
+            {showProfile && (
+              <div className="profile-dropdown">
+                <div className="profile-dropdown-user">
+                  <div className="profile-large-avatar">AS</div>
+
+                  <div>
+                    <strong>Aarav Sharma</strong>
+
+                    <span>Student Account</span>
+                  </div>
+                </div>
+
+                <div className="profile-divider"></div>
+
+                <button
+                  className="profile-menu-item"
+                  onClick={() => {
+                    setShowProfile(false);
+                  }}
+                >
+                  👤
+                  <span>My Profile</span>
+                </button>
+
+                <button
+                  className="profile-menu-item"
+                  onClick={() => {
+                    setShowProfile(false);
+                    setShowSignIn(true);
+                  }}
+                >
+                  🔐
+                  <span>Sign in / Switch account</span>
+                </button>
+
+                <button
+                  className="profile-menu-item"
+                  onClick={() => {
+                    setShowProfile(false);
+                  }}
+                >
+                  ⚙️
+                  <span>Account settings</span>
+                </button>
+
+                <div className="profile-divider"></div>
+
+                <button
+                  className="profile-menu-item logout"
+                  onClick={() => {
+                    setShowProfile(false);
+                  }}
+                >
+                  ↪<span>Sign out</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* ================= CONTENT ================= */}
+      <main className="dash-container">
+        {/* WELCOME */}
+        <section className="dash-welcome">
           <div>
-            <span className="small-label">YOUR JOURNEY</span>
+            <div className="dash-eyebrow">YOUR ABTALKS JOURNEY</div>
 
             <h1>
-              Keep <span>building.</span>
+              Good evening,
+              <br />
+              <span>Aarav 👋</span>
             </h1>
 
-            <p>You're making progress. One day at a time.</p>
+            <p>Ready to keep your momentum going?</p>
           </div>
 
-          <div className="day-badge">
-            <strong>DAY</strong>
-            <span>12</span>
-            <small>/ 60</small>
-          </div>
-        </section>
-
-        {/* STREAK + PROGRESS */}
-        <section className="dashboard-stats">
-          <div className="stat-card streak-card">
-            <div className="stat-top">
-              <span className="stat-icon">🔥</span>
-              <span className="stat-label">CURRENT STREAK</span>
-            </div>
-
-            <div className="stat-value">
-              11 <small>days</small>
-            </div>
-
-            <p>Keep it going today.</p>
-          </div>
-
-          <div className="stat-card">
-            <div className="stat-top">
-              <span className="stat-icon">◔</span>
-              <span className="stat-label">PROGRESS</span>
-            </div>
-
-            <div className="stat-value">
-              20<span>%</span>
-            </div>
-
-            <div className="progress-track">
-              <div className="progress-fill" style={{ width: "20%" }}></div>
-            </div>
-
-            <p>12 of 60 days completed</p>
+          <div className="dash-day">
+            <span>DAY</span>
+            <strong>12</strong>
+            <small>of 60</small>
           </div>
         </section>
 
-        {/* TODAY'S TASK */}
-        <section className="today-card">
-          <div className="today-top">
+        {/* ================= STATS ================= */}
+        <section className="dash-stats">
+          <article className="dash-stat-card">
+            <div className="dash-stat-top">
+              <span>🔥 CURRENT STREAK</span>
+              <b>↗</b>
+            </div>
+
+            <div className="dash-stat-number">
+              11
+              <small>days</small>
+            </div>
+
+            <p>You're on a roll. Keep showing up.</p>
+
+            <div className="dash-progress-info">
+              <span>11 days</span>
+              <span>15 day goal</span>
+            </div>
+
+            <div className="dash-progress">
+              <div style={{ width: "73%" }}></div>
+            </div>
+          </article>
+
+          <article className="dash-stat-card">
+            <div className="dash-stat-top">
+              <span>⚡ TOTAL XP</span>
+              <b>✦</b>
+            </div>
+
+            <div className="dash-stat-number">
+              880
+              <small>XP</small>
+            </div>
+
+            <p>120 XP until your next badge.</p>
+
+            <div className="dash-xp-bottom">
+              <span>Next milestone</span>
+              <strong>1,000 XP</strong>
+            </div>
+          </article>
+        </section>
+
+        {/* ================= TODAY ================= */}
+        <section className="dash-today">
+          <div className="dash-today-content">
+            <div className="dash-eyebrow">TODAY'S CHALLENGE</div>
+
+            <h2>
+              Build a Responsive
+              <br />
+              <span>Landing Page</span>
+            </h2>
+
+            <p>
+              Put your HTML and CSS skills into practice by building a clean,
+              responsive landing page from scratch.
+            </p>
+
+            <div className="dash-tags">
+              <span>💻 Web Development</span>
+              <span>⏱ 45 min</span>
+              <span>⭐ +80 XP</span>
+              <span>Intermediate</span>
+            </div>
+
+            <Link to="/day/12" className="dash-start-btn">
+              Start Today's Challenge
+              <span>→</span>
+            </Link>
+          </div>
+
+          <div className="dash-today-number">
+            <span>DAY</span>
+            <strong>12</strong>
+            <small>/60</small>
+          </div>
+        </section>
+
+        {/* ================= CONSISTENCY ================= */}
+        <section className="dash-section" id="progress">
+          <div className="dash-section-heading">
             <div>
-              <span className="small-label">TODAY'S CHALLENGE</span>
+              <div className="dash-eyebrow">CONSISTENCY</div>
 
-              <h2>
-                Build a responsive
-                <br />
-                developer profile
-              </h2>
+              <h2>Weekly activity</h2>
             </div>
 
-            <span className="day-number">12</span>
+            <strong>5 / 7 days</strong>
           </div>
 
-          <p className="today-description">
-            Create a mobile-first profile page that introduces your skills,
-            projects and learning journey.
-          </p>
+          <div className="dash-week-card">
+            {[
+              ["M", true],
+              ["T", true],
+              ["W", true],
+              ["T", true],
+              ["F", true],
+              ["S", false],
+              ["S", false],
+            ].map(([day, done], index) => (
+              <div className="dash-week-day" key={index}>
+                <span>{day}</span>
 
-          <div className="task-meta">
-            <span>⚡ Intermediate</span>
-            <span>⏱ 60–90 min</span>
-          </div>
-
-          <Link to="/day/12" className="primary-btn dashboard-btn">
-            Continue today's challenge →
-          </Link>
-        </section>
-
-        {/* OVERALL PROGRESS */}
-        <section className="journey-section">
-          <div className="section-title-row">
-            <div>
-              <span className="small-label">YOUR JOURNEY</span>
-              <h2>60-day progress</h2>
-            </div>
-
-            <strong>20%</strong>
-          </div>
-
-          <div className="large-progress-track">
-            <div className="large-progress-fill" style={{ width: "20%" }}></div>
-          </div>
-
-          <div className="progress-info">
-            <span>12 completed</span>
-            <span>48 remaining</span>
+                <div className={done ? "done" : ""}>{done && "✓"}</div>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* ACHIEVEMENTS */}
-        <section className="achievement-section">
-          <div className="section-title-row">
+        {/* ================= ACHIEVEMENTS ================= */}
+        <section className="dash-section">
+          <div className="dash-section-heading">
             <div>
-              <span className="small-label">ACHIEVEMENTS</span>
-              <h2>You've earned</h2>
+              <div className="dash-eyebrow">ACHIEVEMENTS</div>
+
+              <h2>Your badges</h2>
             </div>
+
+            <span className="dash-earned">2 of 6 earned</span>
           </div>
 
-          <div className="achievement-grid">
-            <div className="achievement-card earned">
-              <div className="achievement-icon">🔥</div>
+          <div className="dash-achievements">
+            <div className="dash-achievement earned">
+              <div className="achievement-symbol">🔥</div>
 
               <div>
                 <h3>First Week</h3>
-                <p>7 consecutive days</p>
+                <p>7 day streak</p>
               </div>
 
-              <span className="check">✓</span>
+              <b>✓</b>
             </div>
 
-            <div className="achievement-card earned">
-              <div className="achievement-icon">⚡</div>
+            <div className="dash-achievement earned">
+              <div className="achievement-symbol">⚡</div>
 
               <div>
-                <h3>10 Day Streak</h3>
-                <p>Consistency unlocked</p>
+                <h3>Momentum</h3>
+                <p>10 day streak</p>
               </div>
 
-              <span className="check">✓</span>
+              <b>✓</b>
             </div>
 
-            <div className="achievement-card locked">
-              <div className="achievement-icon">🏆</div>
+            <div className="dash-achievement locked">
+              <div className="achievement-symbol">🏆</div>
 
               <div>
-                <h3>Day 30</h3>
-                <p>Reach the halfway mark</p>
+                <h3>30 Days</h3>
+                <p>Keep building</p>
               </div>
 
-              <span className="lock">○</span>
+              <b>🔒</b>
+            </div>
+
+            <div className="dash-achievement locked">
+              <div className="achievement-symbol">🏅</div>
+
+              <div>
+                <h3>60 Days</h3>
+                <p>Challenge complete</p>
+              </div>
+
+              <b>🔒</b>
             </div>
           </div>
         </section>
 
-        {/* STANDING */}
-        <section className="standing-card">
-          <div className="standing-icon">✦</div>
+        {/* ================= STANDING ================= */}
+        <section className="dash-standing">
+          <div className="standing-symbol">↗</div>
 
           <div>
-            <span className="small-label">STUDENT STANDING</span>
+            <div className="dash-eyebrow">YOUR STANDING</div>
 
-            <h2>Top 18% this week</h2>
+            <h2>You're ahead of 72% of builders.</h2>
 
             <p>
-              You're ahead of most builders in your cohort. Keep your streak
-              alive to move higher.
+              Your consistency is putting you ahead. Keep showing up and keep
+              building.
             </p>
           </div>
         </section>
 
-        {/* MISSED DAY / MOTIVATION */}
-        <section className="dashboard-note">
-          <span>💡</span>
+        {/* ================= TONIGHT ================= */}
+        <section className="dash-tonight">
+          <div className="tonight-symbol">🌙</div>
 
           <div>
-            <strong>Missed a day?</strong>
-            <p>Don't restart. Pick up where you left off and keep building.</p>
+            <strong>Tonight's goal</strong>
+
+            <p>
+              Spend 45 focused minutes on today's challenge. One small step is
+              still progress.
+            </p>
           </div>
         </section>
       </main>
+
+      {/* ================= MOBILE NAV ================= */}
+      <nav className="dash-mobile-nav">
+        <Link to="/">
+          <span>⌂</span>
+          Home
+        </Link>
+
+        <Link to="/day/12">
+          <span>◈</span>
+          Challenges
+        </Link>
+
+        <a href="#progress">
+          <span>◔</span>
+          Progress
+        </a>
+
+        <button onClick={() => setShowProfile(true)}>
+          <span>○</span>
+          Profile
+        </button>
+      </nav>
+
+      {/* ================= SIGN IN MODAL ================= */}
+      {showSignIn && (
+        <div className="signin-overlay" onClick={() => setShowSignIn(false)}>
+          <div className="signin-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              className="signin-close"
+              onClick={() => setShowSignIn(false)}
+            >
+              ×
+            </button>
+
+            <div className="signin-logo">AB</div>
+
+            <h2>Welcome back</h2>
+
+            <p>Sign in to continue your ABTalks journey.</p>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setShowSignIn(false);
+              }}
+            >
+              <label>Email</label>
+
+              <input type="email" placeholder="you@example.com" required />
+
+              <label>Password</label>
+
+              <input
+                type="password"
+                placeholder="Enter your password"
+                required
+              />
+
+              <button type="submit" className="signin-button">
+                Sign In
+              </button>
+            </form>
+
+            <div className="signin-divider">
+              <span>or</span>
+            </div>
+
+            <button
+              className="continue-button"
+              onClick={() => setShowSignIn(false)}
+            >
+              Continue as Aarav Sharma
+            </button>
+
+            <small>Authentication will be connected later.</small>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
