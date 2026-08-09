@@ -2,6 +2,28 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 function Dashboard() {
+  // ================= STREAK SYSTEM =================
+
+  const [streak, setStreak] = useState(() => {
+    const savedStreak = localStorage.getItem("abtalks_streak");
+
+    // Keep 11 as the initial demo streak
+    return savedStreak ? Number(savedStreak) : 11;
+  });
+
+  const [streakAtRisk, setStreakAtRisk] = useState(() => {
+    return localStorage.getItem("abtalks_streak_at_risk") === "true";
+  });
+
+  const [streakRestored, setStreakRestored] = useState(false);
+
+  const restoreStreak = () => {
+    setStreakAtRisk(false);
+    setStreakRestored(true);
+
+    localStorage.setItem("abtalks_streak_at_risk", "false");
+    localStorage.setItem("abtalks_streak", String(streak));
+  };
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
   const [showSignIn, setShowSignIn] = useState(false);
@@ -188,7 +210,7 @@ function Dashboard() {
             </div>
 
             <div className="dash-stat-number">
-              11
+              {streak}
               <small>days</small>
             </div>
 
@@ -202,6 +224,22 @@ function Dashboard() {
             <div className="dash-progress">
               <div style={{ width: "73%" }}></div>
             </div>
+            {streakAtRisk && (
+              <div className="streak-recovery">
+                <div>
+                  <strong>⚠️ Missed a day?</strong>
+                  <p>Your streak is at risk, but you can restore it.</p>
+                </div>
+
+                <button onClick={restoreStreak}>Restore Streak</button>
+              </div>
+            )}
+
+            {streakRestored && (
+              <div className="streak-restored">
+                🔥 Streak restored! Keep your momentum going.
+              </div>
+            )}
           </article>
 
           <article className="dash-stat-card">
