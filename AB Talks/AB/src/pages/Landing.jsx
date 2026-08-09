@@ -9,6 +9,7 @@ function Landing() {
   const [showHint, setShowHint] = useState(false);
   const [showRoadmap, setShowRoadmap] = useState(false);
   const [showWalkAway, setShowWalkAway] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const startDay1 = () => {
     navigate("/dashboard");
@@ -37,15 +38,52 @@ function Landing() {
           <span>ABTalks</span>
         </div>
 
+        {/* Desktop Navigation */}
         <nav className="nav-links">
           <a href="#mentor">AI Mentor</a>
           <a href="#students">Students</a>
           <a href="#why-abtalks">Why ABTalks</a>
         </nav>
 
+        {/* Desktop Start Button */}
         <button className="nav-start-btn" onClick={startDay1}>
           Start Day 1
         </button>
+
+        {/* Mobile Menu Button */}
+        <button
+          className="mobile-menu-btn"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation menu"
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
+
+        {/* Mobile Dropdown */}
+        {menuOpen && (
+          <div className="mobile-nav-menu">
+            <a href="#mentor" onClick={() => setMenuOpen(false)}>
+              AI Mentor
+            </a>
+
+            <a href="#students" onClick={() => setMenuOpen(false)}>
+              Students
+            </a>
+
+            <a href="#why-abtalks" onClick={() => setMenuOpen(false)}>
+              Why ABTalks
+            </a>
+
+            <button
+              onClick={() => {
+                setMenuOpen(false);
+                startDay1();
+              }}
+            >
+              Start Day 1 →
+            </button>
+          </div>
+        )}
       </header>
 
       {/* ================= HERO ================= */}
